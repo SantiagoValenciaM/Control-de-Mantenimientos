@@ -1,0 +1,223 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ t('maintenance.title') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openForm()">
+        <ion-icon slot="start" name="add"></ion-icon>
+        {{ t('maintenance.new') }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <section class="filters">
+    <ion-segment [value]="segment" scrollable (ionChange)="setCategory($event.detail.value)">
+      <ion-segment-button value="todos">{{ t('maintenance.all') }}</ion-segment-button>
+      <ion-segment-button value="casa">{{ t('maintenance.house') }}</ion-segment-button>
+      <ion-segment-button value="vehiculo">{{ t('maintenance.vehicle') }}</ion-segment-button>
+      <ion-segment-button value="salud">{{ t('maintenance.health') }}</ion-segment-button>
+      <ion-segment-button value="mascota">{{ t('maintenance.pet') }}</ion-segment-button>
+      <ion-segment-button value="personal">{{ t('maintenance.personal') }}</ion-segment-button>
+      <ion-segment-button *ngFor="let cat of customCategories" [value]="cat">
+        {{ cat }}
+      </ion-segment-button>
+    </ion-segment>
+
+    <div class="status-chips">
+      <ion-chip [outline]="statusFilter !== 'todos'" color="medium" (click)="setStatusFilter('todos')">
+        {{ t('maintenance.filterAll') }}
+      </ion-chip>
+      <ion-chip [outline]="statusFilter !== 'pendiente'" color="warning" (click)="setStatusFilter('pendiente')">
+        {{ t('maintenance.filterPending') }}
+      </ion-chip>
+      <ion-chip [outline]="statusFilter !== 'en-progreso'" color="tertiary" (click)="setStatusFilter('en-progreso')">
+        {{ t('maintenance.filterProgress') }}
+      </ion-chip>
+      <ion-chip [outline]="statusFilter !== 'completado'" color="success" (click)="setStatusFilter('completado')">
+        {{ t('maintenance.filterDone') }}
+      </ion-chip>
+    </div>
+  </section>
+
+  <ion-list class="card-list">
+    <ion-card *ngFor="let item of filtered" class="maintenance-card">
+      <ion-card-header>
+        <ion-item lines="none">
+          <ion-label>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.description || '-' }}</p>
+          </ion-label>
+          <ion-badge [color]="item.status === 'completado' ? 'success' : item.status === 'en-progreso' ? 'tertiary' : 'warning'">
+            {{ item.status }}
+          </ion-badge>
+        </ion-item>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="detail-row">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{ item.scheduledDate | date: 'mediumDate' }}</span>
+        </div>
+        <div class="detail-row" *ngIf="item.category === 'vehiculo' && item.mileage">
+          <ion-icon name="speedometer-outline"></ion-icon>
+          <span>{{ item.mileage }} km</span>
+        </div>
+        <div class="detail-row" *ngIf="item.cost">
+          <ion-icon name="card-outline"></ion-icon>
+          <span>{{ t('maintenance.cost') }}: {{ item.cost | currency:'USD' }}</span>
+        </div>
+        <div class="detail-row" *ngIf="item.insuranceExpiry">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <span>{{ t('maintenance.insurance') }}: {{ item.insuranceExpiry | date:'mediumDate' }}</span>
+        </div>
+        <div class="detail-row" *ngIf="item.petInfo">
+          <ion-icon name="paw-outline"></ion-icon>
+          <span>{{ item.petInfo.name }} - {{ item.petInfo.type }}</span>
+        </div>
+        <div class="detail-row" *ngIf="item.reminderMinutes">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <span>{{ t('maintenance.reminder') }} {{ item.reminderMinutes }} {{ t('maintenance.minuteBefore') }}</span>
+        </div>
+      </ion-card-content>
+      <ion-row class="card-actions">
+        <ion-col size="6">
+          <ion-button expand="block" size="small" fill="clear" (click)="openForm(item)">
+            <ion-icon slot="start" name="create-outline"></ion-icon>
+            {{ t('maintenance.edit') }}
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button expand="block" size="small" color="danger" fill="clear" (click)="delete(item)">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            {{ t('maintenance.delete') }}
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+
+    <ion-item *ngIf="!filtered.length">
+      <ion-label>{{ t('maintenance.noRecords') }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openForm()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal [isOpen]="formOpen" (didDismiss)="closeForm()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="closeForm()">Cerrar</ion-button>
+          </ion-buttons>
+          <ion-title>
+            {{ editing ? 'Editar mantenimiento' : 'Nuevo mantenimiento' }}
+          </ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <form [formGroup]="form" (ngSubmit)="save()" class="form-grid">
+          <ion-item>
+            <ion-input [label]="t('maintenance.titleField')" labelPlacement="floating" formControlName="title" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-select [label]="t('maintenance.categoryField')" formControlName="category">
+              <ion-select-option value="casa">{{ t('maintenance.house') }}</ion-select-option>
+              <ion-select-option value="vehiculo">{{ t('maintenance.vehicle') }}</ion-select-option>
+              <ion-select-option value="salud">{{ t('maintenance.health') }}</ion-select-option>
+              <ion-select-option value="mascota">{{ t('maintenance.pet') }}</ion-select-option>
+              <ion-select-option value="personal">{{ t('maintenance.personal') }}</ion-select-option>
+              <ion-select-option value="custom">{{ t('maintenance.custom') }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'custom'">
+            <ion-input [label]="t('maintenance.categoryName')" labelPlacement="stacked" formControlName="customCategoryName"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-textarea [label]="t('maintenance.descriptionField')" labelPlacement="stacked" formControlName="description"></ion-textarea>
+          </ion-item>
+          <ion-item>
+            <ion-datetime-button datetime="fecha"></ion-datetime-button>
+            <ion-modal keepContentsMounted="true">
+              <ng-template>
+                <ion-datetime
+                  id="fecha"
+                  presentation="date"
+                  [value]="form.value.scheduledDate"
+                  (ionChange)="form.get('scheduledDate')?.setValue($event.detail.value)"
+                ></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-item>
+          <ion-item>
+            <ion-select [label]="t('maintenance.frequency')" formControlName="frequency">
+              <ion-select-option value="unico">Único</ion-select-option>
+              <ion-select-option value="diario">Diario</ion-select-option>
+              <ion-select-option value="semanal">Semanal</ion-select-option>
+              <ion-select-option value="mensual">Mensual</ion-select-option>
+              <ion-select-option value="anual">Anual</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-segment [value]="form.value.status" (ionChange)="form.get('status')?.setValue($event.detail.value)">
+              <ion-segment-button value="pendiente">{{ t('home.pending') }}</ion-segment-button>
+              <ion-segment-button value="en-progreso">{{ t('home.inProgress') }}</ion-segment-button>
+              <ion-segment-button value="completado">{{ t('home.completed') }}</ion-segment-button>
+            </ion-segment>
+          </ion-item>
+
+          <ion-item>
+            <ion-input [label]="t('maintenance.cost')" type="number" labelPlacement="floating" formControlName="cost"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'vehiculo'">
+            <ion-input [label]="t('maintenance.mileage')" type="number" labelPlacement="floating" formControlName="mileage"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'vehiculo' || form.value.category === 'salud'">
+            <ion-input [label]="t('maintenance.insurance')" type="date" labelPlacement="stacked" formControlName="insuranceExpiry"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'salud'">
+            <ion-input label="Proveedor/Seguro" labelPlacement="stacked" formControlName="insuranceProvider"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'salud'">
+            <ion-input label="Tipo de estudio o póliza" labelPlacement="stacked" formControlName="healthType"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'mascota'">
+            <ion-input [label]="t('maintenance.petInfo')" labelPlacement="floating" formControlName="petName"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'mascota'">
+            <ion-input [label]="t('maintenance.type')" labelPlacement="stacked" formControlName="petType"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="form.value.category === 'mascota'">
+            <ion-input [label]="t('maintenance.breed')" labelPlacement="stacked" formControlName="petBreed"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-textarea [label]="t('maintenance.notes')" labelPlacement="stacked" formControlName="notes"></ion-textarea>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-toggle justify="space-between" formControlName="setReminder">{{ t('maintenance.activateReminder') }}</ion-toggle>
+          </ion-item>
+          <ion-item *ngIf="form.value.setReminder">
+            <ion-input type="number" [label]="t('maintenance.minutesBefore')" labelPlacement="stacked" formControlName="reminderMinutes"></ion-input>
+          </ion-item>
+
+          <div class="attachment" *ngIf="attachmentPreview">
+            <img [src]="attachmentPreview" alt="Adjunto" />
+          </div>
+          <ion-button expand="block" fill="outline" type="button" (click)="addAttachment()">
+            <ion-icon slot="start" name="camera-outline"></ion-icon>
+            {{ t('maintenance.attach') }}
+          </ion-button>
+
+          <ion-button expand="block" type="submit" class="save-btn">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            {{ t('maintenance.save') }}
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

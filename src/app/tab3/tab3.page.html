@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ t('reports.title') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="logout()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        {{ t('reports.logout') }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('reports.summary') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('reports.summarySubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">{{ t('reports.totalCost') }}</div>
+          <div class="value">{{ totalCost | currency:'USD' }}</div>
+        </div>
+        <div class="metric">
+          <div class="label">{{ t('reports.records') }}</div>
+          <div class="value">{{ maintenances.length }}</div>
+        </div>
+      </div>
+      <div class="category-row" *ngFor="let entry of totalsByCategory | keyvalue">
+        <span class="cat">{{ entry.key }}</span>
+        <ion-progress-bar [value]="entry.value / (maintenances.length || 1)" [style.opacity]="0.5"></ion-progress-bar>
+        <span class="count">{{ entry.value }}</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('reports.preferences') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('reports.notifications') }}, {{ t('reports.language') }}, {{ t('reports.reminders') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label>
+          <h3>{{ t('reports.notifications') }}</h3>
+          <p>{{ t('reports.notificationsDesc') }}</p>
+        </ion-label>
+        <ion-toggle
+          [checked]="settings?.notificationsEnabled"
+          (ionChange)="toggleNotifications($event.detail.checked)"
+        ></ion-toggle>
+      </ion-item>
+      <ion-item lines="full">
+        <ion-label>
+          <h3>{{ t('reports.reminders') }}</h3>
+          <p>{{ t('reports.remindersDesc') }}</p>
+        </ion-label>
+        <ion-toggle
+          [checked]="settings?.enableReminders"
+          (ionChange)="toggleReminders($event.detail.checked)"
+        ></ion-toggle>
+      </ion-item>
+      <ion-item>
+        <ion-label>{{ t('reports.language') }}</ion-label>
+        <ion-segment [value]="settings?.language" (ionChange)="changeLanguage($event.detail.value)">
+          <ion-segment-button value="es">ES</ion-segment-button>
+          <ion-segment-button value="en">EN</ion-segment-button>
+        </ion-segment>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('reports.categories') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('reports.categoriesSubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input [(ngModel)]="newCategory" [label]="t('reports.newCategory')" labelPlacement="floating"></ion-input>
+        <ion-button slot="end" (click)="addCustomCategory()">{{ t('reports.addCategory') }}</ion-button>
+      </ion-item>
+      <ion-chip *ngFor="let cat of settings?.customCategories" color="tertiary">{{ cat }}</ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('reports.backup') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('reports.backupSubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" fill="outline" (click)="exportBackup()">
+        <ion-icon name="download-outline" slot="start"></ion-icon>
+        {{ t('reports.export') }}
+      </ion-button>
+      <div class="upload-btn">
+        <ion-button expand="block" fill="solid" color="secondary">
+          <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+          {{ t('reports.import') }}
+        </ion-button>
+        <input id="fileImport" type="file" accept="application/json" (change)="importBackup($event)" />
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

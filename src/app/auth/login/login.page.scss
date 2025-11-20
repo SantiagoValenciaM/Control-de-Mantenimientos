@@ -1,0 +1,63 @@
+.auth-content {
+  --background: linear-gradient(145deg, #0c1727, #0f243b 45%, #0a3d62);
+  color: #f5f7fb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.hero {
+  text-align: center;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 12px auto;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  border-radius: 18px;
+}
+
+.auth-card ion-card-title {
+  font-size: 22px;
+}
+
+.auth-card ion-card-subtitle {
+  color: #61738b;
+}
+
+.input-item {
+  --padding-start: 8px;
+}
+
+.action-btn {
+  margin-top: 12px;
+  --border-radius: 12px;
+}
+
+ion-button {
+  font-weight: 600;
+}

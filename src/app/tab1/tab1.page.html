@@ -1,0 +1,112 @@
+<ion-header class="dashboard-header">
+  <ion-toolbar>
+    <ion-title>{{ t('tabs.home') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="quickAdd()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        {{ t('home.newMaintenance') }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="hero-card">
+    <div>
+      <p class="eyebrow">{{ t('home.greeting') }} {{ userName || '👋' }}</p>
+      <h2>{{ t('home.title') }}</h2>
+      <p>{{ t('home.subtitle') }}</p>
+      <ion-button size="small" color="light" fill="outline" (click)="quickAdd()">
+        <ion-icon slot="start" name="sparkles-outline"></ion-icon>
+        {{ t('home.schedule') }}
+      </ion-button>
+    </div>
+    <div class="score">
+      <div class="value">{{ summary.completed }}</div>
+      <div class="label">{{ t('home.completed') }}</div>
+      <div class="meta">{{ t('home.pending') }}: {{ summary.pending }}</div>
+    </div>
+  </div>
+
+  <ion-grid class="stats-grid">
+    <ion-row>
+      <ion-col size="12" size-md="4">
+        <ion-card class="stat-card pending">
+          <ion-card-header>
+            <ion-card-subtitle>{{ t('home.pending') }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.pending }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>{{ t('home.pendingDesc') }}</ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-card class="stat-card progress">
+          <ion-card-header>
+            <ion-card-subtitle>{{ t('home.inProgress') }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.inProgress }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>{{ t('home.inProgressDesc') }}</ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-card class="stat-card done">
+          <ion-card-header>
+            <ion-card-subtitle>{{ t('home.completed') }}</ion-card-subtitle>
+            <ion-card-title>{{ summary.completed }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>{{ t('home.doneDesc') }}</ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('home.upcoming') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('home.upcomingSubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-list lines="full">
+      <ion-item *ngFor="let item of upcoming">
+        <ion-icon name="time-outline" slot="start"></ion-icon>
+        <ion-label>
+          <h3>{{ item.title }}</h3>
+          <p>{{ categoryLabel(item) }} • {{ item.scheduledDate | date:'mediumDate' }}</p>
+        </ion-label>
+        <ion-chip [color]="statusColor(item.status)" slot="end">{{ item.status }}</ion-chip>
+      </ion-item>
+      <ion-item *ngIf="!upcoming.length">
+        <ion-label>{{ t('home.noUpcoming') }}</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ t('home.alerts') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('home.alertsSubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-accordion-group>
+      <ion-accordion value="alerts">
+        <ion-item slot="header" color="warning">
+          <ion-icon name="alert-circle-outline" slot="start"></ion-icon>
+          <ion-label>{{ alerts.length }} {{ t('home.alertsActive') }}</ion-label>
+        </ion-item>
+        <div class="ion-padding" slot="content">
+          <div *ngFor="let alert of alerts" class="alert-row">
+            <div>
+              <div class="alert-title">{{ alert.title }}</div>
+              <div class="alert-subtitle">
+                {{ categoryLabel(alert) }} • {{ alert.scheduledDate | date:'medium' }}
+              </div>
+            </div>
+            <ion-button size="small" color="success" (click)="complete(alert)">
+              <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+              {{ t('home.mark') }}
+            </ion-button>
+          </div>
+          <p *ngIf="!alerts.length">{{ t('home.noAlerts') }}</p>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </ion-card>
+</ion-content>

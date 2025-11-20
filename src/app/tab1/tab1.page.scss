@@ -1,0 +1,94 @@
+.dashboard-header {
+  ion-toolbar {
+    --background: #0c2239;
+    --color: #fff;
+  }
+}
+
+.hero-card {
+  margin: 12px;
+  padding: 18px;
+  background: linear-gradient(135deg, #0f253c, #12395e 60%, #1796d2);
+  color: #fff;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .hero-card {
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+  }
+}
+
+.hero-card h2 {
+  margin: 6px 0;
+}
+
+.hero-card p {
+  margin: 8px 0 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.score {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.score .value {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.score .label {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+}
+
+.score .meta {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.stats-grid {
+  padding: 0 12px;
+}
+
+.stat-card {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.stat-card.pending {
+  --background: #fff4e5;
+}
+
+.stat-card.progress {
+  --background: #e8f0fe;
+}
+
+.stat-card.done {
+  --background: #e7f7ed;
+}
+
+.alert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.alert-title {
+  font-weight: 600;
+}
+
+.alert-subtitle {
+  color: #50606e;
+  font-size: 13px;
+}

@@ -1,0 +1,36 @@
+<ion-content class="auth-content" [fullscreen]="true">
+  <div class="hero">
+    <div class="badge">{{ t('auth.registerBadge') }}</div>
+    <h1>{{ t('auth.registerTitle') }}</h1>
+    <p>{{ t('auth.subtitle') }}</p>
+  </div>
+
+  <ion-card class="auth-card">
+    <ion-card-header>
+      <ion-card-title>{{ t('auth.registerTitle') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('auth.orRegister') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ion-item class="input-item">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input [label]="t('auth.name')" labelPlacement="floating" formControlName="name" required></ion-input>
+        </ion-item>
+        <ion-item class="input-item">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input type="email" [label]="t('auth.email')" labelPlacement="floating" formControlName="email" required></ion-input>
+        </ion-item>
+        <ion-item class="input-item">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input type="password" [label]="t('auth.password')" labelPlacement="floating" formControlName="password" required></ion-input>
+        </ion-item>
+        <ion-item class="input-item">
+          <ion-icon name="checkmark-done-outline" slot="start"></ion-icon>
+          <ion-input type="password" [label]="t('auth.confirmPassword')" labelPlacement="floating" formControlName="confirm" required></ion-input>
+        </ion-item>
+        <ion-button expand="block" type="submit" class="action-btn">{{ t('auth.register') }}</ion-button>
+        <ion-button expand="block" fill="clear" type="button" (click)="goToLogin()">{{ t('auth.already') }}</ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

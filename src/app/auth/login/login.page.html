@@ -1,0 +1,28 @@
+<ion-content class="auth-content" [fullscreen]="true">
+  <div class="hero">
+    <div class="badge">{{ t('app.name') }}</div>
+    <h1>{{ t('auth.welcome') }}</h1>
+    <p>{{ t('auth.subtitle') }}</p>
+  </div>
+
+  <ion-card class="auth-card">
+    <ion-card-header>
+      <ion-card-title>{{ t('auth.loginTitle') }}</ion-card-title>
+      <ion-card-subtitle>{{ t('auth.loginSubtitle') }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ion-item class="input-item">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input type="email" formControlName="email" [label]="t('auth.email')" labelPlacement="floating" required></ion-input>
+        </ion-item>
+        <ion-item class="input-item">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input type="password" formControlName="password" [label]="t('auth.password')" labelPlacement="floating" required></ion-input>
+        </ion-item>
+        <ion-button expand="block" type="submit" class="action-btn">{{ t('auth.enter') }}</ion-button>
+        <ion-button expand="block" fill="clear" type="button" (click)="goToRegister()">{{ t('auth.createAccount') }}</ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

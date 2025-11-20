@@ -1,0 +1,59 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.metric {
+  background: #f4f7fb;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.metric .label {
+  color: #5b6b7c;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+.metric .value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 1fr 6fr auto;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.category-row .cat {
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.category-row ion-progress-bar {
+  --background: rgba(23, 150, 210, 0.18);
+  --progress-background: #1796d2;
+}
+
+.category-row .count {
+  font-weight: 700;
+}
+
+.upload-btn {
+  position: relative;
+}
+
+.upload-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+ion-chip {
+  margin-top: 8px;
+}
